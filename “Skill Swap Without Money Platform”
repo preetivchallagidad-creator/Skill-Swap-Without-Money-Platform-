@@ -1,0 +1,34 @@
+from flask import Flask, render_template, request, redirect
+
+app = Flask(__name__)
+
+# Temporary storage (replace with database later)
+users = []
+
+@app.route('/')
+def home():
+    return render_template('index.html', users=users)
+
+@app.route('/add', methods=['POST'])
+def add():
+    name = request.form.get('name')
+    skill_have = request.form.get('skill_have')
+    skill_want = request.form.get('skill_want')
+
+    if name and skill_have and skill_want:
+        users.append({
+            'name': name,
+            'have': skill_have,
+            'want': skill_want
+        })
+
+    return redirect('/')
+
+@app.route('/delete/<int:index>')
+def delete(index):
+    if index < len(users):
+        users.pop(index)
+    return redirect('/')
+
+if __name__ == '__main__':
+    app.run(debug=True)
